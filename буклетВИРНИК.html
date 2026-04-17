@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Буклет: Влияние Telegram-каналов (ЧБ Стиль)</title>
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Подключение иконок FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* БАЗОВЫЕ НАСТРОЙКИ И СБРОС */
+        :root {
+            --bg-color: #e5e7eb;
+            --paper-color: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --black-accent: #000000;
+            --gray-accent: #f3f4f6;
+            --dark-gray: #111827;
+            --fold-line: rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* НАСТРОЙКИ ЛИСТА (A4 Landscape) */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+                gap: 0;
+            }
+            .sheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                transform: none !important;
+                page-break-after: always;
+            }
+            /* Делаем линии сгиба еле заметными при печати */
+            .panel:not(:last-child) {
+                border-right: 1px solid rgba(0,0,0,0.1);
+            }
+        }
+
+        .sheet {
+            width: 297mm; /* Идеальный размер по ГОСТу для печати A4 */
+            height: 210mm;
+            background-color: var(--paper-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ПАНЕЛИ (Колонки) */
+        .panel {
+            flex: 1 1 0; /* Строго равные колонки по ГОСТу (по 99мм) */
+            width: 99mm;
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Линии сгиба */
+        .panel:not(:last-child) {
+            border-right: 2px dashed var(--fold-line);
+        }
+
+        /* ТИПОГРАФИКА */
+        h1, h2, h3, .title-font {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--black-accent);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .bold {
+            font-weight: 600;
+            color: var(--black-accent);
+        }
+
+        /* СПЕЦИАЛЬНЫЕ ЭЛЕМЕНТЫ ДИЗАЙНА */
+        .image-box {
+            width: 100%;
+            height: 200px;
+            background-color: var(--gray-accent);
+            margin-top: auto;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        /* Панель 1: Обложка */
+        .cover-header {
+            text-align: center;
+            font-size: 0.65rem; 
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: auto;
+        }
+        
+        .cover-title {
+            font-size: 2.1rem; /* ИСПРАВЛЕНО: Уменьшен размер шрифта, чтобы слово не вылезало */
+            font-weight: 900;
+            line-height: 1.1;
+            text-align: center;
+            color: var(--black-accent);
+            margin-bottom: 20px;
+            word-wrap: break-word; /* ИСПРАВЛЕНО: Страховка от вылезания длинных слов */
+            hyphens: auto;
+        }
+
+        .cover-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: auto;
+            border-top: 2px solid var(--black-accent);
+            border-bottom: 2px solid var(--black-accent);
+            padding: 10px 0;
+            display: inline-block;
+            align-self: center;
+            color: var(--text-main);
+        }
+
+        .cover-footer {
+            text-align: right;
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--fold-line);
+            color: var(--text-main);
+        }
+
+        /* Списки с иконками */
+        .icon-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .icon-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .icon-list i {
+            font-size: 1.2rem;
+            color: var(--black-accent);
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .icon-list .list-title {
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Плашка (Badge) */
+        .badge {
+            background-color: var(--black-accent);
+            color: var(--paper-color);
+            padding: 15px 20px;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+
+        /* Крупные цифры */
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-accent);
+        }
+
+        .stat-num {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: var(--black-accent);
+            line-height: 1;
+            width: 120px;
+            text-align: right;
+            letter-spacing: -2px;
+        }
+
+        .stat-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        /* Выделенный блок */
+        .highlight-box {
+            background-color: var(--dark-gray);
+            color: var(--paper-color);
+            padding: 20px;
+            margin-top: auto;
+            border-left: 6px solid #666;
+        }
+        
+        .highlight-box p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Оформление нумерованного списка */
+        .num-list {
+            counter-reset: my-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+        .num-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+        }
+        .num-list li::before {
+            counter-increment: my-counter;
+            content: counter(my-counter);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--black-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        /* Масштабирование для превью на небольших экранах */
+        @media (max-width: 1200px) {
+            body { padding: 20px; }
+            .sheet {
+                transform-origin: top center;
+                transform: scale(0.8);
+                margin-bottom: -150px;
+            }
+        }
+        @media (max-width: 900px) {
+            .sheet {
+                transform: scale(0.6);
+                margin-bottom: -300px;
+            }
+        }
+        @media (max-width: 600px) {
+            .sheet {
+                transform: scale(0.35);
+                margin-bottom: -500px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЛИСТ 1: ВНЕШНЯЯ СТОРОНА -->
+    <div class="sheet">
+        
+        <!-- Панель 5: Внутренний клапан -->
+        <div class="panel">
+            <h2>Твой медиа-фильтр</h2>
+            <p style="margin-bottom: 25px; font-weight: 600; font-family: 'Montserrat', sans-serif; text-transform: uppercase;">5 вопросов самому себе</p>
+            
+            <ul class="num-list">
+                <li>
+                    <span class="bold">КТО АВТОР?</span><br>
+                    Есть ли имя или это анонимный «инсайд»?
+                </li>
+                <li>
+                    <span class="bold">ЧТО Я ЧУВСТВУЮ?</span><br>
+                    Гнев и страх — главные инструменты манипуляции.
+                </li>
+                <li>
+                    <span class="bold">ГДЕ ПОДТВЕРЖДЕНИЕ?</span><br>
+                    Проверь новость в ТАСС, Интерфакс или РИА Новости.
+                </li>
+                <li>
+                    <span class="bold">КОГДА ЭТО БЫЛО?</span><br>
+                    Старое видео часто выдают за «прямой эфир».
+                </li>
+                <li>
+                    <span class="bold">КОМУ ЭТО ВЫГОДНО?</span><br>
+                    Кто платит за этот контент?
+                </li>
+            </ul>
+
+            <div class="image-box" style="height: 250px;">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80" alt="Поиск информации">
+            </div>
+        </div>
+
+        <!-- Панель 6: Задняя обложка -->
+        <div class="panel">
+            <h2>Как не утонуть в информации?</h2>
+            <p style="margin-bottom: 30px; color: var(--text-muted);">Цифровая гигиена — это навык выживания в современном мире.</p>
+
+            <ul class="icon-list">
+                <li>
+                    <i class="fa-solid fa-code-branch"></i>
+                    <div>
+                        <span class="list-title">Диверсификация</span>
+                        Читай каналы с разными точками зрения, чтобы не попасть в «информационный пузырь».
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-trash-can"></i>
+                    <div>
+                        <span class="list-title">Аудит подписок</span>
+                        Раз в месяц удаляй каналы, которые постят только кликбейт.
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <div>
+                        <span class="list-title">Тайм-менеджмент</span>
+                        Ограничь потребление новостей 30 минутами в день.
+                    </div>
+                </li>
+            </ul>
+
+            <!-- ИСПРАВЛЕНО: Заменена багованная картинка на релевантную (потребление контента/телефон) -->
+            <div class="image-box" style="height: 180px; margin-top: 30px; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80" alt="Смартфон и медиа">
+            </div>
+
+            <div class="highlight-box">
+                <p><i class="fa-solid fa-triangle-exclamation" style="margin-right: 8px;"></i> <strong>Помни:</strong> анонимность в Telegram — это часто инструмент ухода от ответственности.</p>
+            </div>
+        </div>
+
+        <!-- Панель 1: Лицевая обложка -->
+        <div class="panel">
+            <div class="cover-header">
+                Муниципальное автономное общеобразовательное учреждение муниципального образования<br>город Краснодар средняя общеобразовательная школа №16<br>имени Героя Советского Союза Льва Доватора
+            </div>
+            
+            <div style="margin: auto 0; text-align: center;">
+                <div style="margin-bottom: 30px;">
+                    <i class="fa-brands fa-telegram" style="font-size: 5rem; color: var(--black-accent);"></i>
+                </div>
+                <!-- ИСПРАВЛЕНО: Отрегулирован класс .cover-title в CSS выше -->
+                <h1 class="cover-title">Влияние Telegram-каналов на мнение подростков</h1>
+                <div class="cover-subtitle" style="width: 100%;">
+                    Практическое руководство
+                </div>
+            </div>
+
+            <div class="cover-footer">
+                <p style="margin: 0;"><strong>Выполнила:</strong> Вирник София, 9 «В» класс.</p>
+                <p style="margin: 0;"><strong>Руководитель:</strong> Заровная А. А.</p>
+                <p style="margin: 0; margin-top: 10px;">Краснодар, 2026</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ЛИСТ 2: ВНУТРЕННЯЯ СТОРОНА -->
+    <div class="sheet">
+        
+        <!-- Панель 2: Левая внутренняя -->
+        <div class="panel">
+            <div class="badge">Паспорт проекта</div>
+            
+            <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: var(--black-accent);">Цель:</h3>
+            <p style="margin-bottom: 25px; padding-left: 15px; border-left: 3px solid #000;">
+                Изучить, как Telegram формирует мировоззрение школьников, и научить их критическому мышлению.
+            </p>
+
+            <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: var(--black-accent);">Задачи:</h3>
+            <ul class="icon-list" style="margin-bottom: 25px; gap: 10px;">
+                <li>
+                    <i class="fa-solid fa-check" style="font-size: 1rem;"></i>
+                    <div>Проанализировать специфику Telegram как медиаплатформы.</div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check" style="font-size: 1rem;"></i>
+                    <div>Выявить психологические триггеры (кризис доверия к авторитетам).</div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check" style="font-size: 1rem;"></i>
+                    <div>Провести опрос и разработать памятку.</div>
+                </li>
+            </ul>
+
+            <div class="highlight-box" style="background-color: #f8f9fa; color: var(--text-main); border-left: 6px solid var(--black-accent); box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 1rem; margin-bottom: 8px;">Гипотеза:</h3>
+                <p style="font-style: italic; margin: 0;">Подростки доверяют анонимным каналам в 6 раз больше, чем официальным СМИ.</p>
+            </div>
+
+            <div class="image-box" style="height: 180px; margin-top: 30px;">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="План и анализ">
+            </div>
+        </div>
+
+        <!-- Панель 3: Центральная -->
+        <div class="panel">
+            <h2>Почему мы верим?</h2>
+            <p style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.1rem; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 25px;">
+                ПСИХОЛОГИЯ ВЛИЯНИЯ
+            </p>
+
+            <ul class="icon-list" style="gap: 20px;">
+                <li>
+                    <i class="fa-solid fa-user-ninja"></i>
+                    <div>
+                        <span class="list-title">Эффект «своего парня»</span>
+                        Неформальный язык и мемы создают иллюзию дружбы с автором.
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-bolt"></i>
+                    <div>
+                        <span class="list-title">Скорость vs Качество</span>
+                        Оперативность Telegram создает ложное чувство «инсайда».
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-filter-circle-xmark"></i>
+                    <div>
+                        <span class="list-title">Отсутствие фильтров</span>
+                        В отличие от ТВ, здесь нет редакционной проверки — это и привлекает, и пугает.
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <div>
+                        <span class="list-title">Клиповое мышление</span>
+                        Посты до 400 знаков усваиваются мгновенно, не включая логику.
+                    </div>
+                </li>
+            </ul>
+
+            <div class="image-box" style="height: 220px; margin-top: auto;">
+                <img src="https://images.unsplash.com/photo-1559599238-308793637427?auto=format&fit=crop&w=600&q=80" alt="Психология">
+            </div>
+        </div>
+
+        <!-- Панель 4: Правая внутренняя -->
+        <div class="panel">
+            <h2>Результаты опроса</h2>
+            <p style="margin-bottom: 30px; font-weight: 500; color: #666;">Данные исследования среди учащихся СОШ №16</p>
+
+            <div class="stat-item">
+                <div class="stat-num">100<span style="font-size: 2rem;">%</span></div>
+                <div class="stat-text"><span class="bold">учеников</span> используют Telegram ежедневно.</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-num">70<span style="font-size: 2rem;">%</span></div>
+                <div class="stat-text">доверяют Telegram-каналам<br><span style="color: #666; font-size: 0.85rem;">(из них 38% — анонимным).</span></div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-num" style="color: #555;">58<span style="font-size: 2rem;">%</span></div>
+                <div class="stat-text"><span class="bold">НИКОГДА</span> не проверяют информацию из постов.</div>
+            </div>
+
+            <div class="stat-item" style="border-bottom: none;">
+                <div class="stat-num" style="color: #888;">44<span style="font-size: 2rem;">%</span></div>
+                <div class="stat-text">признались, что <span class="bold">распространяли фейки</span>.</div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: auto;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 10px;"><i class="fa-solid fa-bullseye" style="margin-right: 8px;"></i> Вывод:</h3>
+                <p style="font-size: 1rem; line-height: 1.5;">Проблема не в доверчивости, а в отсутствии привычки проверять факты.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
